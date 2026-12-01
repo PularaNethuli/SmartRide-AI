@@ -221,15 +221,41 @@ This approach demonstrates how machine learning can be combined with real-world 
 SmartRide-AI/
 │
 ├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   │
 │   ├── src/
+│   │   ├── assets/
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   │
 │   │   ├── components/
+│   │   │   └── Header.jsx
+│   │   │
 │   │   ├── layouts/
-│   │   └── pages/
+│   │   │   ├── DashboardLayout.jsx
+│   │   │   └── Sidebar.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Overview.jsx
+│   │   │   ├── DemandAnalysis.jsx
+│   │   │   ├── AIForecasting.jsx
+│   │   │   ├── OperationalInsights.jsx
+│   │   │   └── PredictionHistory.jsx
+│   │   │
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   │
 │   └── package.json
 │
 ├── backend/
 │   ├── java-api/
 │   │   └── src/
+│   │
 │   └── ml-service/
 │       ├── main.py
 │       ├── hybrid_model.py
@@ -240,11 +266,21 @@ SmartRide-AI/
 │   └── processed/
 │
 ├── models/
+│   ├── random_forest_model.pkl
 │   └── smartride_hybrid_model.pkl
 │
 ├── notebooks/
+│   ├── 01_Dataset_Exploration.ipynb
+│   ├── 02_Data_Analysis_and_Visualization.ipynb
+│   ├── 03_Data_Preprocessing_and_Feature_Engineering.ipynb
+│   ├── 04_Model_Training_and_Evaluation.ipynb
+│   └── 05_Model_Testing_and_Prediction.ipynb
 │
 ├── documentation/
+│   ├── screenshots/
+│   ├── architecture-diagram.md
+│   ├── SmartRide-AI-Run-Guide.pdf
+│   └── SmartRide-AI-Copyable-Run-Guide.html
 │
 ├── .gitignore
 └── README.md
@@ -408,3 +444,9 @@ The FastAPI machine learning service provides:
 ## Project Status
 
 The core application has been implemented
+
+## Documentation
+
+- [System Architecture](documentation/architecture-diagram.md)
+- [Application Run Guide (PDF)](documentation/SmartRide-AI-Run-Guide.pdf)
+- [Copyable Run Guide (HTML)](documentation/SmartRide-AI-Copyable-Run-Guide.html)
