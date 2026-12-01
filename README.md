@@ -201,6 +201,20 @@ Lower MAE and RMSE values indicate better prediction accuracy.
 
 **Note:** The Moving Average baseline uses previous actual observations for its rolling one-step-ahead predictions, whereas the Random Forest and Hybrid models use input features. Therefore, the comparison should be interpreted with this evaluation difference in mind.
 
+## What Makes SmartRide AI Different?
+
+SmartRide AI combines machine learning predictions with a practical business rule to produce more realistic bike rental demand forecasts.
+
+Key aspects of the approach:
+
+- **Baseline Comparison:** Uses a Moving Average baseline to establish a reference point for evaluating the machine learning model.
+- **Machine Learning:** Uses a Random Forest Regressor to learn relationships between weather conditions, time, and bike rental demand.
+- **Business Rule Integration:** Automatically sets predicted demand to zero on non-functioning days, reflecting the fact that the bike rental service is not operating.
+- **Hybrid Prediction:** Combines the Random Forest prediction with the operational rule to produce the final forecast.
+
+This approach demonstrates how machine learning can be combined with real-world business logic to make predictions more practical and meaningful.
+
+
 ## Project Structure
 
 ```text
