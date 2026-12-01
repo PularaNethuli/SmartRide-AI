@@ -67,6 +67,25 @@ These insights are based on overall hourly rental demand rather than individual 
 - Display prediction timestamps and predicted rental counts.
 - Refresh the prediction history.
 
+
+## Dashboard Preview
+
+### Overview
+![SmartRide AI Overview](documentation/screenshots/overview.png)
+
+### Demand Analysis
+![Demand Analysis](documentation/screenshots/demand-analysis.png)
+
+### AI Forecasting
+![AI Forecasting](documentation/screenshots/ai-forecasting.png)
+
+### Operational Insights
+![Operational Insights](documentation/screenshots/operational-insights.png)
+
+### Prediction History
+![Prediction History](documentation/screenshots/prediction-history.png)
+
+
 ## Technology Stack
 
 | Component | Technology |
@@ -142,6 +161,31 @@ Java Spring Boot → PostgreSQL
 The React frontend sends prediction requests to the Spring Boot backend. Spring Boot communicates with the FastAPI machine learning service to obtain predictions.
 
 The prediction results are then stored in PostgreSQL and returned to the frontend.
+
+
+```mermaid
+flowchart TD
+    U["User"] --> FE["React.js Frontend"]
+    FE -->|"Prediction Request"| BE["Java Spring Boot Backend"]
+    BE -->|"Feature Data"| API["Python FastAPI ML Service"]
+
+    subgraph ML["Hybrid Machine Learning Model"]
+        RF["Random Forest Regressor"]
+        RULE["Non-Operating Day Rule"]
+        RF --> RULE
+    end
+
+    API --> RF
+    RULE -->|"Predicted Bike Rentals"| API
+
+    API -->|"Prediction Result"| BE
+    BE -->|"Save Prediction and Input Data"| DB[("PostgreSQL Database")]
+
+    FE -->|"Request Prediction History"| BE
+    BE -->|"Retrieve History"| DB
+    DB --> BE
+    BE -->|"Prediction Results / History"| FE
+```
 
 ## Model Evaluation
 
