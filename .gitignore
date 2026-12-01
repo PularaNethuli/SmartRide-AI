@@ -31,6 +31,9 @@ models/*.pkl
 models/*.joblib
 models/*.h5
 
+# Include the model required by the prediction API
+!models/smartride_hybrid_model.pkl
+
 # Environment and secrets
 *.env
 .env.*
@@ -45,3 +48,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local Spring Boot configuration containing credentials
+backend/java-api/src/main/resources/application.properties
+backend/java-api/src/main/resources/application-local.properties

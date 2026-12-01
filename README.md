@@ -4,7 +4,9 @@
 
 SmartRide AI is a machine learning-based application designed to analyse historical bike-sharing demand and predict hourly bicycle rental demand.
 
-The system aims to help bike-sharing operators understand rental patterns, identify high-demand and low-demand periods, and make better operational planning decisions using historical data and machine learning predictions.
+The system helps bike-sharing operators understand rental patterns, identify high-demand and low-demand periods, and make better operational planning decisions using historical data and machine learning predictions.
+
+It combines a React-based dashboard, a Java Spring Boot backend, a Python FastAPI machine learning service, and a PostgreSQL database to provide an integrated bike-sharing demand forecasting application.
 
 ## Project Objectives
 
@@ -13,42 +15,71 @@ The system aims to help bike-sharing operators understand rental patterns, ident
 - Predict hourly bike rental demand using machine learning.
 - Evaluate forecasting models using appropriate performance metrics.
 - Provide operational insights based on predicted demand.
+- Demonstrate an end-to-end integration of machine learning with a full-stack application.
 
-## Main Modules
+## Main Features
 
 ### 1. Demand Analysis Dashboard
 
-Visualise historical bike rental patterns, hourly demand, seasonal trends, and weather-related demand patterns.
+Visualise historical bike rental patterns through:
+
+- Hourly demand analysis.
+- Seasonal demand analysis.
+- Daily demand patterns.
+- Weekday and weekend comparisons.
+- Weather-related demand patterns, including temperature, humidity, rainfall, and wind speed.
 
 ### 2. AI Demand Forecasting
 
-Develop and evaluate machine learning models to predict hourly bike rental demand.
+Predict hourly bike rental demand using a hybrid forecasting approach.
 
-Planned approaches:
-- Moving Average (baseline model)
-- Random Forest Regression
+**Models and approaches:**
 
-Model performance will be evaluated using:
+- Moving Average – baseline forecasting approach.
+- Random Forest Regression – main machine learning model.
+- Hybrid Model – Random Forest predictions combined with a business rule for non-operating days.
+
+**Hybrid business rule:**
+
+When the selected day is a non-functioning day, the predicted rental demand is set to zero. Otherwise, the Random Forest model generates the prediction.
+
+**Model evaluation metrics:**
+
 - Mean Absolute Error (MAE)
 - Root Mean Squared Error (RMSE)
 
 ### 3. Operational Insights
 
-Identify expected high-demand and low-demand periods and provide suggestions to support bike availability planning.
+Provide demand-based operational insights, including:
 
-These insights will be based on predicted overall rental demand rather than individual station inventory.
+- High-demand and low-demand periods.
+- Seasonal demand patterns.
+- Weather-related demand observations.
+- Weekday and weekend demand comparisons.
+- Recommendations to support bike availability planning.
+
+These insights are based on overall hourly rental demand rather than individual station inventory.
+
+### 4. Prediction History
+
+- Store successful prediction records in PostgreSQL.
+- View previously generated predictions.
+- Display prediction timestamps and predicted rental counts.
+- Refresh the prediction history.
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
 | Frontend | React.js |
+| Styling | Tailwind CSS |
+| Charts and Visualisation | Recharts |
 | Main Backend | Java, Spring Boot |
 | ML Service | Python, FastAPI |
 | Database | PostgreSQL |
 | Data Processing | Pandas, NumPy |
 | Machine Learning | Scikit-learn |
-| Visualisation | Plotly |
+| Model Persistence | Joblib |
 
 ## Dataset
 
@@ -56,37 +87,266 @@ These insights will be based on predicted overall rental demand rather than indi
 
 **Source:** UCI Machine Learning Repository
 
-**File:** `SeoulBikeData.csv`
+**Original File:** `SeoulBikeData.csv`
 
-The dataset contains 8,760 hourly observations of bike rentals in Seoul, along with weather conditions, seasons, holidays, and other relevant information.
+**Number of Records:** 8,760 hourly observations
+
+**Historical Coverage:** December 2017 – November 2018
 
 **Target Variable:** `Rented Bike Count`
+
+The dataset contains hourly bike rental counts along with relevant information such as:
+
+- Hour
+- Temperature
+- Humidity
+- Wind speed
+- Visibility
+- Dew point temperature
+- Solar radiation
+- Rainfall
+- Snowfall
+- Seasons
+- Holidays
+- Functioning day
 
 **Dataset Link:** https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand
 
 **License:** CC BY 4.0
 
+### Download Instructions
+
+The original dataset is not included in this repository.
+
+To obtain the dataset:
+
+1. Visit the UCI Machine Learning Repository link above.
+2. Download the Seoul Bike Sharing Demand dataset.
+3. Extract the downloaded files.
+4. Place `SeoulBikeData.csv` inside:
+
+`dataset/raw/SeoulBikeData.csv`
+
 ## Project Architecture
 
-React.js → Java Spring Boot → Python FastAPI → Machine Learning Model
+The application follows a three-layer application architecture with a separate machine learning service.
 
-PostgreSQL will be used to store application data and prediction history.
+**Prediction workflow:**
 
-## Project Status
+React.js → Java Spring Boot → Python FastAPI → Hybrid ML Model
 
-Currently in the initial setup and dataset exploration stage.
+**Data storage workflow:**
+
+Java Spring Boot → PostgreSQL
+
+The React frontend sends prediction requests to the Spring Boot backend. Spring Boot communicates with the FastAPI machine learning service to obtain predictions.
+
+The prediction results are then stored in PostgreSQL and returned to the frontend.
+
+## Model Evaluation
+
+The forecasting approaches are evaluated using Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE).
+
+| Model | MAE | RMSE |
+|---|---:|---:|
+| Moving Average (Baseline) | 451.01 | 585.36 |
+| Random Forest Regression | 221.45 | 320.36 |
+| Hybrid Model | 206.22 | 313.18 |
+
+Lower MAE and RMSE values indicate better prediction accuracy.
+
+**Note:** The Moving Average baseline uses previous actual observations for its rolling one-step-ahead predictions, whereas the Random Forest and Hybrid models use input features. Therefore, the comparison should be interpreted with this evaluation difference in mind.
 
 ## Project Structure
 
-- `frontend/` – React application
-- `backend/java-api/` – Spring Boot backend
-- `backend/ml-service/` – Python ML service
-- `notebooks/` – Data exploration and experiments
-- `dataset/raw/` – Original dataset
-- `dataset/processed/` – Cleaned and processed dataset
-- `models/` – Trained machine learning models
-- `documentation/` – Project documentation
+```text
+SmartRide-AI/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   └── pages/
+│   └── package.json
+│
+├── backend/
+│   ├── java-api/
+│   │   └── src/
+│   └── ml-service/
+│       ├── main.py
+│       ├── hybrid_model.py
+│       └── requirements.txt
+│
+├── dataset/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+│   └── smartride_hybrid_model.pkl
+│
+├── notebooks/
+│
+├── documentation/
+│
+├── .gitignore
+└── README.md
+```
 
-## Project Goal
+## Installation and Setup
 
-To develop an end-to-end AI-powered bike-sharing demand forecasting application while gaining practical experience in machine learning, data analysis, backend development, and frontend integration.
+### Prerequisites
+
+Install the following software before running the application:
+
+- Python 3.12
+- Node.js and npm
+- Java JDK 17
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/PularaNethuli/SmartRide-AI.git
+cd SmartRide-AI
+```
+
+### 2. Set Up the Python ML Service
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the Python dependencies:
+
+```bash
+pip install -r backend/ml-service/requirements.txt
+```
+
+Ensure the dataset and trained hybrid model are available in their expected locations.
+
+Run the FastAPI service from the project root:
+
+```bash
+uvicorn main:app --reload --app-dir backend/ml-service
+```
+
+The ML service runs at:
+
+`http://localhost:8000`
+
+FastAPI documentation:
+
+`http://localhost:8000/docs`
+
+### 3. Set Up the PostgreSQL Database
+
+Create a PostgreSQL database named:
+
+```sql
+CREATE DATABASE smartride_db;
+```
+
+Configure the local database connection in:
+
+`backend/java-api/src/main/resources/application.properties`
+
+Example configuration:
+
+```properties
+spring.application.name=java-api
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/smartride_db
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_PASSWORD
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
+
+Replace `YOUR_PASSWORD` with your local PostgreSQL password.
+
+**Important:** Do not commit your local `application.properties` file or database credentials to GitHub.
+
+### 4. Run the Java Spring Boot Backend
+
+Open a terminal in:
+
+`backend/java-api`
+
+Run:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+The Spring Boot backend runs at:
+
+`http://localhost:8080`
+
+### 5. Run the React Frontend
+
+Open another terminal in:
+
+`frontend`
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The React frontend runs at:
+
+`http://localhost:5173`
+
+### 6. Access the Application
+
+Open the frontend in your browser:
+
+`http://localhost:5173`
+
+Make sure PostgreSQL, FastAPI, and Spring Boot are running before using the application.
+
+## API Endpoints
+
+The Spring Boot backend provides the following main endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/predict` | Generate and store a bike demand prediction |
+| GET | `/api/history` | Retrieve prediction history |
+
+The FastAPI machine learning service provides:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Check ML service status |
+| POST | `/predict` | Generate a prediction using the hybrid model |
+
+## Project Limitations
+
+- The system uses historical bike-sharing data rather than real-time rental information.
+- The dataset represents overall hourly rental demand in Seoul.
+- It does not contain individual station-level inventory information.
+- Predictions outside the dataset's historical coverage may have uncertain accuracy.
+- Operational recommendations are based on historical demand patterns and model predictions, not real-time bike availability.
+- The application is currently designed for local development and demonstration, not production deployment.
+
+## Project Status
+
+The core application has been implemented
