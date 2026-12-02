@@ -166,7 +166,9 @@ The prediction results are then stored in PostgreSQL and returned to the fronten
 ```mermaid
 flowchart TD
     U["User"] --> FE["React.js Frontend"]
+
     FE -->|"Prediction Request"| BE["Java Spring Boot Backend"]
+
     BE -->|"Feature Data"| API["Python FastAPI ML Service"]
 
     subgraph ML["Hybrid Machine Learning Model"]
@@ -179,11 +181,13 @@ flowchart TD
     RULE -->|"Predicted Bike Rentals"| API
 
     API -->|"Prediction Result"| BE
+
     BE -->|"Save Prediction and Input Data"| DB[("PostgreSQL Database")]
 
     FE -->|"Request Prediction History"| BE
     BE -->|"Retrieve History"| DB
     DB --> BE
+
     BE -->|"Prediction Results / History"| FE
 ```
 
@@ -213,6 +217,7 @@ Key aspects of the approach:
 - **Hybrid Prediction:** Combines the Random Forest prediction with the operational rule to produce the final forecast.
 
 This approach demonstrates how machine learning can be combined with real-world business logic to make predictions more practical and meaningful.
+
 
 
 ## Project Structure
@@ -255,6 +260,20 @@ SmartRide-AI/
 ├── backend/
 │   ├── java-api/
 │   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/com/smartride/javaapi/
+│   │       │   │   ├── FastApiService.java
+│   │       │   │   ├── HomeController.java
+│   │       │   │   ├── JavaApiApplication.java
+│   │       │   │   ├── Prediction.java
+│   │       │   │   ├── PredictionController.java
+│   │       │   │   └── PredictionRepository.java
+│   │       │   │
+│   │       │   └── resources/
+│   │       │
+│   │       └── test/
+│   │           └── java/com/smartride/javaapi/
+│   │               └── JavaApiApplicationTests.java
 │   │
 │   └── ml-service/
 │       ├── main.py
@@ -278,13 +297,18 @@ SmartRide-AI/
 │
 ├── documentation/
 │   ├── screenshots/
-│   ├── architecture-diagram.md
-│   ├── SmartRide-AI-Run-Guide.pdf
-│   └── SmartRide-AI-Copyable-Run-Guide.html
+│   │   ├── overview.png
+│   │   ├── demand-analysis.png
+│   │   ├── ai-forecasting.png
+│   │   ├── operational-insights.png
+│   │   └── prediction-history.png
+│   │
+│   └── architecture-diagram.md
 │
 ├── .gitignore
 └── README.md
 ```
+**Note:** The local `application.properties` file is not included in the GitHub repository because it contains local database configuration and credentials.
 
 ## Installation and Setup
 
@@ -330,7 +354,7 @@ Ensure the dataset and trained hybrid model are available in their expected loca
 Run the FastAPI service from the project root:
 
 ```bash
-uvicorn main:app --reload --app-dir backend/ml-service
+python -m uvicorn main:app --reload --app-dir backend/ml-service
 ```
 
 The ML service runs at:
@@ -443,7 +467,15 @@ The FastAPI machine learning service provides:
 
 ## Project Status
 
-The core application has been implemented
+The core SmartRide AI application has been implemented and tested locally.
+
+- React frontend successfully connected to the Spring Boot backend.
+- Spring Boot successfully communicates with the FastAPI ML service.
+- Hybrid model predictions generated successfully.
+- Prediction records successfully stored and retrieved from PostgreSQL.
+- Dashboard pages and prediction history tested.
+
+The project is currently intended for local development and demonstration.
 
 ## Documentation
 
