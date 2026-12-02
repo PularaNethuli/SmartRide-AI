@@ -448,5 +448,3 @@ The core application has been implemented
 ## Documentation
 
 - [System Architecture](documentation/architecture-diagram.md)
-- [Application Run Guide (PDF)](documentation/SmartRide-AI-Run-Guide.pdf)
-- [Copyable Run Guide (HTML)](documentation/SmartRide-AI-Copyable-Run-Guide.html)
